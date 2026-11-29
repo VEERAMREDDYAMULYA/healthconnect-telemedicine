@@ -43,6 +43,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                 String username = jwtService.extractUsername(token);
 
+                System.out.println("JWT VALID - Username: " + username);
+
                 UsernamePasswordAuthenticationToken authentication =
                         new UsernamePasswordAuthenticationToken(
                                 username,
@@ -50,13 +52,21 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                                 Collections.emptyList()
                         );
 
-                SecurityContextHolder.getContext()
-                        .setAuthentication(authentication);
+                SecurityContextHolder.getContext().setAuthentication(authentication);
+
+                System.out.println("AUTHENTICATION SET: "
+                        + SecurityContextHolder.getContext().getAuthentication());
+
+            } else {
+                System.out.println("JWT INVALID");
             }
+
         } catch (Exception e) {
+            System.out.println("JWT ERROR: " + e.getClass().getName());
+            System.out.println("JWT ERROR MESSAGE: " + e.getMessage());
+
             SecurityContextHolder.clearContext();
         }
-
         filterChain.doFilter(request, response);
     }
 }
